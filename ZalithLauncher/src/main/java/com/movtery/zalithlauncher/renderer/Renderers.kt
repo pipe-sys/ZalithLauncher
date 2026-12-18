@@ -2,11 +2,7 @@ package com.movtery.zalithlauncher.renderer
 
 import android.content.Context
 import com.movtery.zalithlauncher.feature.log.Logging
-import com.movtery.zalithlauncher.renderer.renderers.FreedrenoRenderer
 import com.movtery.zalithlauncher.renderer.renderers.GL4ESRenderer
-import com.movtery.zalithlauncher.renderer.renderers.PanfrostRenderer
-import com.movtery.zalithlauncher.renderer.renderers.VirGLRenderer
-import com.movtery.zalithlauncher.renderer.renderers.VulkanZinkRenderer
 import net.kdt.pojavlaunch.Architecture
 import net.kdt.pojavlaunch.Tools
 
@@ -30,11 +26,7 @@ object Renderers {
         }
 
         addRenderers(
-            GL4ESRenderer(),
-            VulkanZinkRenderer(),
-            VirGLRenderer(),
-            FreedrenoRenderer(),
-            PanfrostRenderer()
+            GL4ESRenderer()
         )
     }
 
