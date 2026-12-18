@@ -27,6 +27,9 @@ object Logging {
     private val coroutineScope = CoroutineScope(Dispatchers.IO.limitedParallelism(1) + SupervisorJob())
     private val loggerMutex = Mutex()
 
+    // RAM-only build: the launcher log is not written to disk
+    private const val WRITE_LOG_FILE = false
+
     @Volatile
     private var isLauncherInfoWritten = false
     private var FILE_LAUNCHER_LOG: File? = null
@@ -61,6 +64,7 @@ object Logging {
     }
 
     private fun writeToFile(log: String, tag: Tag, mark: String) {
+        if (!WRITE_LOG_FILE) return
         coroutineScope.launch {
             val date = Date(System.currentTimeMillis())
             val timeString = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(date)
