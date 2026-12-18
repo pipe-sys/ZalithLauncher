@@ -76,7 +76,7 @@ public class JavaGUILauncherActivity extends BaseActivity implements View.OnTouc
             File latestLogFile = new File(PathManager.DIR_GAME_HOME, "latestlog.txt");
             if (!latestLogFile.exists() && !latestLogFile.createNewFile())
                 throw new IOException("Failed to create a new log file");
-            Logger.begin(latestLogFile.getAbsolutePath());
+            Logger.begin("/dev/null");
         } catch (IOException e) {
             Tools.showError(this, e, true);
         }
